@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Rating icons preview</title>
+<style>
+  body { margin:0; background:#05071A; color:#D8ECFF; font-family:Bahnschrift, 'Segoe UI', sans-serif; padding:28px 36px; }
+  h1 { font-size:20px; letter-spacing:3px; color:#2FD8FF; margin:0 0 4px; }
+  h2 { font-size:12px; letter-spacing:2px; color:#5FA8FF; margin:28px 0 12px; }
+  .note { color:#8FA6D8; font-size:12px; }
+  .row { display:flex; gap:42px; align-items:flex-end; }
+  .cell { text-align:center; font-size:12px; letter-spacing:2px; }
+  .cell span { display:block; margin-top:8px; }
+  .popup { width:560px; border:1px solid #6D7CFF; border-radius:10px; background:#0A0E2Acc; padding:16px 20px; box-shadow:0 0 24px #6D7CFF55; }
+  .popup .t { font-size:11px; letter-spacing:2px; color:#5FA8FF; }
+  .popup .v { font-size:26px; font-weight:700; color:#39FF88; letter-spacing:1px; margin:2px 0 6px; }
+  .popup .d { font-size:12px; color:#D8ECFF; line-height:19px; }
+  .rate { display:flex; gap:14px; align-items:center; margin-top:12px; padding-top:12px; border-top:1px solid #1E2A66; }
+  .rate .q { font-size:11px; letter-spacing:2px; color:#8FA6D8; margin-right:6px; }
+  .btn { display:flex; flex-direction:column; align-items:center; font-size:10px; letter-spacing:1.5px; cursor:pointer; }
+  .btn svg { transition:transform .1s; } .btn:hover svg { transform:scale(1.08); }
+  table { border-collapse:collapse; font-size:12px; }
+  td, th { padding:6px 14px; border-bottom:1px solid #1E2A66; text-align:left; }
+  th { color:#2FD8FF; font-weight:600; letter-spacing:1.5px; font-size:11px; }
+  .dim { opacity:.35; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Thumb drawn on a 24x24 grid: cuff on the left, hand with raised thumb. -->
+    <g id="thumb">
+      <rect x="2" y="10" width="4.2" height="11" rx="1.2"/>
+      <path d="M8 10 L11.6 3.2 C12.3 2 14.6 2.3 14.6 4.1 L13.9 9 H19.4 C20.9 9 21.9 10.4 21.5 11.8 L19.5 19.3 C19.2 20.3 18.3 21 17.2 21 H8 Z"/>
+    </g>
+    <g id="hex"><polygon points="32,3 57.1,17.5 57.1,46.5 32,61 6.9,46.5 6.9,17.5"/></g>
+    <!-- One badge per rating. --c = neon colour. -->
+    <symbol id="up" viewBox="0 0 64 64">
+      <use href="#hex" fill="#070A1E" stroke="#39FF88" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <g transform="translate(14 13) scale(1.5)" fill="none" stroke="#39FF88" stroke-width="1.7" stroke-linejoin="round" filter="url(#glow)"><use href="#thumb"/></g>
+    </symbol>
+    <symbol id="mid" viewBox="0 0 64 64">
+      <use href="#hex" fill="#070A1E" stroke="#FFC23D" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <g transform="translate(32 33) rotate(-90) scale(1.5 -1.5) translate(-12 -12)" fill="none" stroke="#FFC23D" stroke-width="1.7" stroke-linejoin="round" filter="url(#glow)"><use href="#thumb"/></g>
+    </symbol>
+    <symbol id="down" viewBox="0 0 64 64">
+      <use href="#hex" fill="#070A1E" stroke="#FF3D7F" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <g transform="translate(32 33) rotate(180) scale(1.5) translate(-12 -12)" fill="none" stroke="#FF3D7F" stroke-width="1.7" stroke-linejoin="round" filter="url(#glow)"><use href="#thumb"/></g>
+    </symbol>
+    <!-- Selected state: filled with the neon colour, dark thumb. -->
+    <symbol id="up-on" viewBox="0 0 64 64">
+      <use href="#hex" fill="#39FF88" stroke="#39FF88" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <g transform="translate(14 13) scale(1.5)" fill="#070A1E" stroke="#070A1E" stroke-width="1" stroke-linejoin="round"><use href="#thumb"/></g>
+    </symbol>
+    <symbol id="mid-on" viewBox="0 0 64 64">
+      <use href="#hex" fill="#FFC23D" stroke="#FFC23D" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <g transform="translate(32 33) rotate(-90) scale(1.5 -1.5) translate(-12 -12)" fill="#070A1E" stroke="#070A1E" stroke-width="1" stroke-linejoin="round"><use href="#thumb"/></g>
+    </symbol>
+    <symbol id="down-on" viewBox="0 0 64 64">
+      <use href="#hex" fill="#FF3D7F" stroke="#FF3D7F" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+      <g transform="translate(32 33) rotate(180) scale(1.5) translate(-12 -12)" fill="#070A1E" stroke="#070A1E" stroke-width="1" stroke-linejoin="round"><use href="#thumb"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<h1>RATING ICONS // PREVIEW</h1>
+<div class="note">Hexagon badges to match the logo. Green = good game, amber = okay, pink = laggy.</div>
+
+<h2>THE THREE RATINGS</h2>
+<div class="row">
+  <div class="cell" style="color:#39FF88"><svg width="110" height="110"><use href="#up"/></svg><span>GOOD</span></div>
+  <div class="cell" style="color:#FFC23D"><svg width="110" height="110"><use href="#mid"/></svg><span>OKAY</span></div>
+  <div class="cell" style="color:#FF3D7F"><svg width="110" height="110"><use href="#down"/></svg><span>LAGGY</span></div>
+</div>
+
+<h2>SELECTED (AFTER YOU CLICK ONE)</h2>
+<div class="row">
+  <div class="cell" style="color:#39FF88"><svg width="110" height="110"><use href="#up-on"/></svg><span>GOOD</span></div>
+  <div class="cell" style="color:#FFC23D"><svg width="110" height="110"><use href="#mid-on"/></svg><span>OKAY</span></div>
+  <div class="cell" style="color:#FF3D7F"><svg width="110" height="110"><use href="#down-on"/></svg><span>LAGGY</span></div>
+</div>
+
+<h2>IN THE END-OF-MATCH POP-UP</h2>
+<div class="popup">
+  <div class="t">MATCH SUMMARY</div>
+  <div class="v">SMOOTH</div>
+  <div class="d">LONDON MATCH SERVER &nbsp;|&nbsp; 12M 40S<br>PING 5 MS &nbsp;|&nbsp; JITTER 1.2 MS &nbsp;|&nbsp; LOSS 0 % &nbsp;|&nbsp; 0 LAG SPIKES</div>
+  <div class="rate">
+    <div class="q">HOW DID IT PLAY?</div>
+    <div class="btn" style="color:#39FF88"><svg width="46" height="46"><use href="#up-on"/></svg>GOOD</div>
+    <div class="btn dim" style="color:#FFC23D"><svg width="46" height="46"><use href="#mid"/></svg>OKAY</div>
+    <div class="btn dim" style="color:#FF3D7F"><svg width="46" height="46"><use href="#down"/></svg>LAGGY</div>
+  </div>
+</div>
+
+<h2>SMALL, IN THE HISTORY LOG</h2>
+<table>
+  <tr><th>RATING</th><th>DATE</th><th>SERVER</th><th>PING</th><th>JITTER</th></tr>
+  <tr><td><svg width="22" height="22"><use href="#up-on"/></svg></td><td>21 DEC 21:26</td><td>LONDON</td><td>5 MS</td><td>1.2 MS</td></tr>
+  <tr><td><svg width="22" height="22"><use href="#mid-on"/></svg></td><td>21 DEC 21:43</td><td>LONDON</td><td>4 MS</td><td>6.8 MS</td></tr>
+  <tr><td><svg width="22" height="22"><use href="#down-on"/></svg></td><td>21 DEC 22:05</td><td>LONDON</td><td>4 MS</td><td>37.8 MS</td></tr>
+</table>
+</body></html>
